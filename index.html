@@ -170,11 +170,14 @@ dialog{width:min(500px,92vw);margin:auto;padding:28px;max-height:90dvh}dialog::b
 #movieReady a{display:block;text-decoration:none;padding:12px 10px;border-radius:11px;border:1px solid #bbcec7;text-align:center;font-weight:bold}
 #movieReady .stack{margin-top:12px}#movieReady .primary{margin:0}
 @media(max-width:460px){#legend{gap:5px 10px}#legend span:before{width:12px;margin-right:4px}.ballPanel .badge{font-size:.75rem}.ballPanel .row{gap:6px}}
-#legend #forecastLegend:before{height:0;background:none;border-top:2px dashed #ffbd69}
+#legend #forecastLegend:before{height:3px;background:#ffab32;border-radius:8px}
+#focusRow{margin:10px 0 12px}
+#focusRow label{font-weight:700}
+#focusRow p.hint{font-size:.83rem;margin:4px 0 0;line-height:1.46}
 #autoRow{padding:12px 14px;background:#f4f7f2;border-radius:14px;margin:12px 0 14px}
 #autoRow label{font-weight:700}
 #autoRow p{margin-top:5px}
-#autoRow label:after{content:'';display:inline-block;width:20px;border-top:2px dashed #aa520d;margin-left:4px}
+#autoRow label:after{content:'';display:inline-block;width:22px;height:4px;background:linear-gradient(90deg,#ff3821,#ffab29);border-radius:5px;margin-left:4px}
 #forecastHint{font-size:.83rem;line-height:1.46}
 #addTarget,#delTarget{background:transparent;color:#476257;border:1px solid #d4e1d9}
 #ballEnd{background:var(--ink);color:white}
@@ -206,7 +209,7 @@ dialog{width:min(500px,92vw);margin:auto;padding:28px;max-height:90dvh}dialog::b
 <section id="intro">
 <div class="hero">
  <div class="heroCopy">
-  <div class="tag">STUDIO AYUNAN · V2.4</div>
+  <div class="tag">STUDIO AYUNAN · V2.5</div>
   <h1>Analisis ayunan<br>golf Anda<span>.</span></h1>
   <p class="lead">Ikuti gerak tubuh dan kepala stik. Lihat lintasan bola hingga perkiraan titik jatuh, lalu simpan videonya.</p>
   <div id="drop">
@@ -223,7 +226,7 @@ dialog{width:min(500px,92vw);margin:auto;padding:28px;max-height:90dvh}dialog::b
  </div>
 </div>
 <div class="features">
- <div><svg class="ic"><use href="#trace"/></svg><div><b>Jejak stik dan bola</b><p>Ikuti garis stik sepanjang ayunan dan garis merah selama bola terlacak.</p></div></div>
+ <div><svg class="ic"><use href="#trace"/></svg><div><b>Jejak stik dan bola</b><p>Ikuti lengkung ayunan dan lihat bola melesat dengan efek shot tracer.</p></div></div>
  <div><svg class="ic"><use href="#watch"/></svg><div><b>Gerak tubuh</b><p>Lihat titik sendi dan sumbu badan di tiga cuplikan.</p></div></div>
  <div><svg class="ic"><use href="#target"/></svg><div><b>Saran latihan</b><p>Gunakan hasil analisis untuk menguji satu perubahan.</p></div></div>
 </div></section>
@@ -250,10 +253,11 @@ dialog{width:min(500px,92vw);margin:auto;padding:28px;max-height:90dvh}dialog::b
  <section class="panel ballPanel">
   <div class="flex"><label class="inline"><input id="flight" type="checkbox" checked><b>Jejak bola</b></label><span class="badge" id="ballBadge"></span></div>
   <p class="hint" id="ballNote"></p>
+  <div id="focusRow" hidden><label class="inline"><input type="checkbox" id="focusBall" checked> Fokus bola</label><p class="hint">Penanda tubuh dan stik memudar setelah pukulan agar lintasan bola terlihat jelas.</p></div>
   <div id="autoRow" hidden><label class="inline"><input type="checkbox" id="autoLand" checked> Prediksi titik jatuh</label>
   <p class="hint" id="forecastHint"></p></div>
   <div class="row wraprow"><button id="retryBall" hidden>Lacak ulang dari kontak</button><button id="ballEnd" hidden>Lihat posisi terakhir</button><button id="addTarget" hidden>Tambah ilustrasi</button><button id="delTarget" hidden>Hapus ilustrasi</button></div>
-  <p class="hint" id="targetNote" hidden>Geser ke waktu yang Anda pilih, lalu ketuk titik tujuan di video. Tambahan garis putus-putus ini hanya ilustrasi.</p>
+  <p class="hint" id="targetNote" hidden>Geser ke waktu yang Anda pilih, lalu ketuk titik tujuan di video. Garis merah muda ini hanya ilustrasi.</p>
  </section>
  <section class="panel liveInfo"><div class="flex"><b>Penanda tubuh</b><span class="badge" id="personStatus"></span></div><div class="keys"><span>Sendi</span><span>Sumbu badan</span><span>Kepala stik</span></div><p class="hint" id="poseNote"></p></section>
  <details class="panel" id="edit">
@@ -288,7 +292,7 @@ dialog{width:min(500px,92vw);margin:auto;padding:28px;max-height:90dvh}dialog::b
  <label>Hasil menurut Anda<select id="outcome"><option value="">Belum diketahui</option><option value="fat">Tanah dulu</option><option value="thin">Terlalu tipis / top</option><option value="curve">Bola berbelok</option><option value="balance">Kehilangan keseimbangan</option><option value="ok">Sesuai target</option></select></label>
  <label>Kecepatan rekaman<select id="speed"><option value="1">Normal (1×)</option><option value="2">Diperlambat 2×</option><option value="4">Diperlambat 4×</option><option value="8">Diperlambat 8×</option><option value="0">Konstan, faktor tidak tahu</option><option value="-1">Berubah-ubah</option></select></label>
  </div></section>
- <details class="panel"><summary>Cara membaca hasil</summary><p>Titik sendi diperkirakan oleh model lokal. Jejak stik dihitung dari perubahan gambar, bentuk batang stik, dan letak tangan. Jejak mulus memperkirakan kelanjutan ayunan dari arah, kecepatan, dan perubahan sudut pada titik terakhir. Saat stik terlihat lagi, kurva disesuaikan agar bertemu titik tersebut. Bagian yang lebih pucat dan cincin putih menandai perkiraan, termasuk di luar bingkai video. Matikan Jejak mulus untuk melihat titik asli. Garis putus-putus pada tampilan asli menandai pelacakan berbantuan. Perhitungan tempo dan tiga cuplikan tetap memakai data sebelum penghalusan. Periksa akurasi titik dengan memutar ulang. Periksa hasil saat ada bayangan, gerakan kamera atau objek lain.</p><p>Garis merah menghubungkan posisi bola yang terdeteksi. Bagian di antara titik dihaluskan. Perubahan arah setelah bola turun bisa menandai pantulan. Kamera yang bergerak, bola yang kecil, atau langit terlalu terang dapat membuat jejak hilang. Garis putus-putus berwarna jingga adalah prediksi otomatis berdasarkan arah, laju di layar, dan perspektif. Elips menunjukkan perkiraan lokasi pada gambar. Ilustrasi manual berwarna merah muda menggantikan prediksi jika dipilih. Hapus ilustrasi untuk kembali ke prediksi otomatis.</p><p>Waktu kontak diperkirakan dari gerak cepat dan bunyi singkat bila tersedia. Puncak diperkirakan saat stik berbalik arah. Saat titik balik tidak terlihat, aplikasi menggunakan penurunan gerak di antara dua fase. Durasi ayun turun dihitung sampai tengah rentang kontak. Cap waktu mengikuti video. Durasi gerakan mengikuti pengaturan kecepatan rekaman.</p><p>Analisis 2D ini tidak mengukur rotasi pinggul 3D, kecepatan stik, arah muka stik, spin, jarak bola atau urutan bola dan tanah. Gunakan saran ini sebagai latihan uji. Periksa beberapa pukulan untuk menemukan pola berulang.</p></details>
+ <details class="panel"><summary>Cara membaca hasil</summary><p>Titik sendi diperkirakan oleh model lokal. Sebelum melacak stik, aplikasi menyaring derau dan memperjelas tepi objek. Aplikasi membandingkan gambar di sekitar setiap posisi dengan memperhitungkan getaran kecil kamera, lalu memeriksa bentuk stik, posisi tangan dan kesinambungan gerak. Jejak mulus memperkirakan kelanjutan ayunan dari arah, kecepatan, dan perubahan sudut pada titik terakhir. Saat stik terlihat lagi, kurva disesuaikan agar bertemu titik tersebut. Bagian yang lebih pucat dan cincin putih menandai perkiraan, termasuk di luar bingkai video. Saat acuan tidak cukup, bagian itu dibiarkan kosong. Matikan Jejak mulus untuk melihat titik yang lolos penyaringan. Garis putus-putus pada tampilan asli menandai pelacakan berbantuan. Perhitungan tempo dan tiga cuplikan tetap memakai data sebelum penghalusan. Periksa akurasi titik dengan memutar ulang. Periksa hasil saat ada bayangan, gerakan kamera atau objek lain.</p><p>Garis merah menghubungkan posisi bola yang terdeteksi. Bagian di antara titik dihaluskan. Perubahan arah setelah bola turun bisa menandai pantulan. Kamera yang bergerak, bola yang kecil, atau langit terlalu terang dapat membuat jejak hilang. Warna garis berubah mulus dari merah menjadi jingga saat prediksi dimulai. Bagian jingga memakai arah, laju di layar, dan perspektif untuk memperkirakan lanjutan lintasan. Elips menunjukkan perkiraan lokasi pada gambar. Ilustrasi manual berwarna merah muda menggantikan prediksi jika dipilih. Hapus ilustrasi untuk kembali ke prediksi otomatis.</p><p>Waktu kontak diperkirakan dari gerak cepat dan bunyi singkat bila tersedia. Puncak diperkirakan saat stik berbalik arah. Saat titik balik tidak terlihat, aplikasi menggunakan penurunan gerak di antara dua fase. Durasi ayun turun dihitung sampai tengah rentang kontak. Cap waktu mengikuti video. Durasi gerakan mengikuti pengaturan kecepatan rekaman.</p><p>Analisis 2D ini tidak mengukur rotasi pinggul 3D, kecepatan stik, arah muka stik, spin, jarak bola atau urutan bola dan tanah. Gunakan saran ini sebagai latihan uji. Periksa beberapa pukulan untuk menemukan pola berulang.</p></details>
  </div></div>
 </section>
 <div id="msg" role="status" hidden></div>
@@ -629,6 +633,219 @@ function posePipeline(M,personBytes,jointBytes){
 if(typeof module!=='undefined')module.exports=posePipeline
 </script><script>function golfEngine(){
  const max=Math.max,min=Math.min,abs=Math.abs,PI=Math.PI,clamp=(x,a,b)=>min(b,max(a,x)),dist=(x,y)=>Math.hypot(x[0]-y[0],x[1]-y[1])
+ // Use a separate luma buffer for tracking. Denoise flat surfaces, but
+ // preserve a thin shaft by excluding neighbours across a strong edge.
+ function prepareLuma(src,w,h){
+   const dst=new Uint8Array(src)
+   for(let y=2;y<h-2;y++)for(let x=2,k=y*w+x;x<w-2;x++,k++){
+     let v=src[k],l=src[k-1]-v,r=src[k+1]-v,a=src[k-w]-v,b=src[k+w]-v
+     let correction=((abs(l)<11?l:0)+(abs(r)<11?r:0)+(abs(a)<11?a:0)+(abs(b)<11?b:0))*.114
+     const surround=.25*(src[k-2]+src[k+2]+src[k-2*w]+src[k+2*w])
+     const edge=v-surround,detail=clamp(edge*.105,-3.5,3.5)
+     dst[k]=clamp(Math.round(v+correction+(abs(edge)>7?detail:0)),0,255)
+   }
+   return dst
+ }
+ // Align a sparse grid of background features to suppress camera shake.
+ // Cap per-pixel costs so the moving player cannot dominate the match.
+ function registration(f,b,w,h){
+   let grid=[],levels=[],step=max(6,Math.round(max(w,h)/48))
+   for(let y=6;y<h-6;y+=step)for(let x=6,k=y*w+6;x<w-6;x+=step,k+=step){
+     if(x>.31*w&&x<.69*w&&y>.20*h&&y<.86*h)continue
+     levels.push(f[k]-b[k])
+     if(abs(f[k-1]-f[k+1])+abs(f[k-w]-f[k+w])>=14)grid.push(k)
+   }
+   const shift=clamp(med(levels),-18,18)
+   if(grid.length<18)return {b,dx:0,dy:0,shift}
+   let best=Infinity,dx=0,dy=0
+   for(let y=-3;y<=3;y++)for(let x=-3;x<=3;x++){
+     let d=y*w+x,loss=.40*(abs(x)+abs(y))*grid.length
+     for(let j=0;j<grid.length&&loss<best;j++){
+       let k=grid[j];loss+=min(26,abs(f[k]-b[k+d]-shift))
+     }
+     if(loss<best){best=loss;dx=x;dy=y}
+   }
+   return {b,dx,dy,shift}
+ }
+ // Compare the candidate with aligned images on both sides of the event.
+ // Suppress fixed edges (trees, grass, clothing) and favor a moving tip
+ // with a visible shaft leading to the grip. Scratch space is frame-local.
+ function evidenceMap(frames,i,w,h,S){
+   const f=frames[i],refs=[-8,-3,3,8].map(j=>frames[i+j]).filter(Boolean).map(b=>registration(f,b,w,h))
+   const radius=clamp(Math.round(S*.024),2,6)
+   function activity(k){
+     let first=0,second=0
+     for(let r of refs){
+       let v=abs(f[k]-r.b[k+r.dy*w+r.dx]-r.shift)
+       if(v>first){second=first;first=v}else if(v>second)second=v
+     }
+     return clamp((.68*second+.32*first-6)/31,0,1)
+   }
+   function assess(p,q){
+     const X=Math.round(p[0]),Y=Math.round(p[1]),d=dist(p,q),R=radius
+     let moving=0,detail=0,area=0,best=0
+     for(let y=max(4,Y-R);y<=min(h-5,Y+R);y++)for(let x=max(4,X-R);x<=min(w-5,X+R);x++){
+       if((x-X)**2+(y-Y)**2>R*R)continue
+       let k=x+y*w,z=f[k],a=activity(k)
+       const contrast=max(abs(z-(f[k-3]+f[k+3])*.5),abs(z-(f[k-3*w]+f[k+3*w])*.5))
+       const v=clamp((contrast-6)/40,0,1)
+       area++;moving+=a;detail+=a*v;best=max(best,v*a)
+     }
+     const tip=area?min(1,.17*best+1.15*detail/area+.23*moving/area):0
+     let rod=0
+     if(d>=S*.09){
+       const side=abs(p[0]-q[0])>abs(p[1]-q[1])?w:1
+       for(let off=-4;off<=4;off+=2){
+         let sum=0,count=0
+         for(let j=2;j<14;j++){
+           let t=j/15,x=Math.round(p[0]+(q[0]-p[0])*t),y=Math.round(p[1]+(q[1]-p[1])*t)
+           if(min(x,y,w-x,h-y)<10)continue
+           let k=x+y*w+side*off,score=0
+           for(let u=k-side;u<=k+side;u+=side){
+             const a=f[u-3*side]-f[u],b=f[u+3*side]-f[u]
+             if(a*b<=0)continue
+             const ridge=clamp((min(abs(a),abs(b))-5)/24,0,1)
+             score=max(score,ridge*(.22+.78*activity(u)))
+           }
+           sum+=score;count++
+         }
+         rod=max(rod,sum/max(9,count))
+       }
+     }
+     return {tip,rod,score:min(1,tip*.72+rod*.98)}
+   }
+   return assess
+ }
+ // A clean-looking edge is not enough. Require multiple observations of
+ // compatible motion, clean up short excursions and reject reacquisitions
+ // on the player's head or arms when the club passes behind the body.
+ // At impact, a broken shaft reflection may be mistaken for the head.
+ // Search a narrow range of orientations and grip offsets. Only accept
+ // an extension if a thin moving ridge continues beyond the proposed tip.
+ function shaftEnd(frames,k,w,h,S,who,p){
+   const q=who.hand,d=dist(p,q),f=frames[k]
+   if(d<.18*S||d>.86*S||p[1]<q[1]-.28*S)return null
+   const u=Math.atan2(p[1]-q[1],p[0]-q[0])
+   const before=frames[max(0,k-3)],after=frames[min(frames.length-1,k+3)]
+   let best=null
+   const border=x=>min(x[0],x[1],w-x[0],h-x[1])
+   for(let j=-18;j<=18;j++){
+     let a=u+j*.01745,c=Math.cos(a),s=Math.sin(a)
+     const side=abs(c)>abs(s)?w:1
+     const start=max(2,.076*S)
+     for(let drift=-Math.floor(.11*S);drift<=.11*S;drift+=1.5){
+       const x=q[0]-drift*s,y=q[1]+drift*c
+       const error=abs((p[0]-x)*s-(p[1]-y)*c)
+       if(error>.115*S)continue
+       let total=0,extend=0,good=0,streak=0,peak=0,last=0,tail=0
+       for(let z=start;z<S*.94;z+=1.25){
+         const X=Math.round(x+c*z),Y=Math.round(y+s*z)
+         if(X<3||X>=w-3||Y<3||Y>=h-3)break
+         let i=Y*w+X,v=0
+         for(let a=i-side;a<=i+side;a+=side){
+           const l=f[a-2*side]-f[a],r=f[a+2*side]-f[a]
+           if(l*r<=0)continue
+           const move=min(abs(f[a]-before[a]),abs(f[a]-after[a]))
+           const sharp=clamp((min(abs(l),abs(r))-5)/30,0,1)
+           v=max(v,sharp*clamp((move-4)/22,0,1)*(a===i?1:.72))
+         }
+         total+=v-.20
+         if(v>.31){streak++;good++}
+         else streak=0
+         if(z>d+.018*S){extend+=v-.21;peak=max(peak,streak)}
+         if(v>.44&&total>tail){last=z;tail=total}
+       }
+       if(!last||tail<.063*S||good*1.25<last*.39)continue
+       const val=tail-.20*error-.14*abs(drift)-.04*abs(j)
+       if(!best||val>best.val)best={p:[x+last*c,y+last*s],val,extend,peak,last,dx:c,dy:s,error}
+     }
+   }
+   if(!best)return null
+   let {p:end,last,extend,peak,error}=best
+   const cropped=border(end)<5.8&&border(p)<.063*S&&last>=d-.052*S
+   const farther=last>d+.078*S&&extend>.005*S&&peak>3&&error<.108*S
+   if(cropped||farther)return {p:end,cropped:cropped||border(end)<4.6,shift:dist(p,end)}
+   return null
+ }
+
+ function screenTrack(r,rows,w,h,S,sample,assess,fps,frames){
+   let {pts,hit,start,top}=r
+   const M=max(w,h),near=t=>hit!=null&&abs(t-hit)<=.113*fps
+   let reject=new Set(),reasons={},rechecked=0
+   const drop=(i,why)=>{
+     if(!pts[i]||reject.has(i))return
+     reject.add(i);reasons[why]=(reasons[why]||0)+1
+   }
+   const phase=Number.isFinite(start)&&start<top&&top<hit
+   for(let i=r.from;i<=r.to;i++){
+     const body=rows[i]
+     let p=pts[i]
+     if(!p||!body)continue
+     if(near(i)){
+       const end=shaftEnd(frames,sample[i],w,h,S,body,p)
+       if(end?.cropped){drop(i,'cropped');continue}
+       if(end&&end.shift<.38*S){
+         p=pts[i]=end.p
+         r.guided[i]=true
+         rechecked++
+       }
+     }
+     const q=body.hand,d=dist(p,q)/S
+     const ev=assess(sample[i])(p,q)
+     if(d>1.18||d<.102||p[1]>body.foot[1]+.25*S){drop(i,'reach');continue}
+     const guidance=r.guided[i],atRest=phase&&i<=start+2
+     if(!atRest&&ev.tip<.095&&ev.rod<.19){drop(i,'background');continue}
+     if(guidance){
+       const joints=[0,11,12,13,14,15,16,23,24,25,26,27,28]
+       const onBody=joints.some(k=>{
+         const a=body.p[k]
+         return a[2]>.4&&dist([a[0]*w,a[1]*h],p)<S*(k===0?.127:.073)
+       })
+       if(!atRest&&onBody&&(d<.4||ev.rod<.38)){drop(i,'body');continue}
+       if(!atRest&&ev.score<.235&&ev.tip<.23){drop(i,'weak');continue}
+       if(phase&&i>=start+5&&i<top-2&&body.hand[1]<body.hip[1]-.04*S&&p[1]>body.foot[1]-.03*S)drop(i,'phase')
+     }
+   }
+   let runs=[]
+   for(let i=r.from;i<=r.to;){
+     if(!pts[i]||reject.has(i)){i++;continue}
+     let begin=i
+     while(i<=r.to&&pts[i]&&!reject.has(i))i++
+     runs.push({a:begin,b:i-1})
+   }
+   for(let k=0;k<runs.length;k++){
+     const {a,b}=runs[k],prev=runs[k-1]?.b,next=runs[k+1]?.a
+     const n=sample[b]-sample[a]+1
+     if(n>3||near(a)||near(b))continue
+     const left=prev!=null&&a-prev<=fps*.37,right=next!=null&&next-b<=fps*.37
+     let unstable=false
+     if(left&&right){
+       let speed=dist(pts[prev],pts[next])/(next-prev)
+       const err=t=>{
+         let u=(t-prev)/(next-prev)
+         return dist(pts[t],pts[prev].map((x,j)=>x*(1-u)+pts[next][j]*u))
+       }
+       const errMax=max(err(a),err(b))
+       const stopped=dist(pts[a],pts[b])<.034*S&&speed>.09*S
+       unstable=errMax>max(.125*S,speed*.8)&&stopped||errMax>.36*S
+     }else if(!left&&!right||n<2)unstable=true
+     if(unstable)for(let i=a;i<=b;i++)drop(i,'fragment')
+   }
+   // Remove isolated jumps even when both sides have a short dropout.
+   const keys=[]
+   for(let i=r.from;i<=r.to;i++)if(pts[i]&&!reject.has(i)&&(sample[i]!==sample[keys.at(-1)]))keys.push(i)
+   for(let k=1;k+1<keys.length;k++){
+     const a=keys[k-1],i=keys[k],b=keys[k+1]
+     if(near(i)||b-a>.24*fps||phase&&abs(i-top)<=2)continue
+     const x=pts[a],y=pts[i],z=pts[b]
+     const u=dist(x,y),v=dist(y,z),d=dist(x,z)
+     if(min(u,v)>.106*S&&min(u,v)>1.26*d+.05*S||min(u/(i-a),v/(b-i))>M*.225){
+       for(let j=i;j<b&&sample[j]===sample[i];j++)drop(j,'jump')
+     }
+   }
+   for(let i of reject){pts[i]=null;delete r.guided[i]}
+   r.quality={rejected:reject.size,reasons,rechecked,filtered:true}
+ }
  function motion(frames,w,h){
   const N=w*h
   return frames.map((f,i)=>{
@@ -1259,16 +1476,30 @@ if(typeof module!=='undefined')module.exports=posePipeline
    let phase=hasMotion?poseWindow(rows,S,fps,hits):null
    const base=()=>({from:0,to:n-1,start:null,top:null,hit:null,sound:null,valid:false,credible:false,count:0,pts:Array(n).fill(null)})
    if(!hasMotion)return {swings:[base()],poses,unique:times.length}
-   let unique=times.map(i=>frames[i]),scan=new Set()
+   let unique=[],scan=new Set(),maps=[]
+   for(let k=0;k<times.length;k++){
+     unique.push(prepareLuma(frames[times[k]],w,h))
+     if(k%12===0)progress(.115*(k+1)/times.length)
+   }
+   const assess=k=>maps[k]??=evidenceMap(unique,k,w,h,S)
+   const screen=(list,k)=>{
+     if(!list.length)return list
+     const evaluate=assess(k)
+     return list.map(a=>{
+       const {tip,rod,score}=evaluate(a.p,a.q)
+       const weight=tip<.055&&rod<.15?.23:score<.22?.61:score<.38?.85:1
+       return weight===1?a:{...a,v:a.v*weight}
+     }).filter(a=>a.v>.079)
+   }
    for(let s of groups)for(let i=s.from;i<=s.to;i++)scan.add(sample[i])
    // The first pass looks for clear moving shafts, independently of the pose model.
    const evidence=[],plain=frames.map(()=>[])
    let done=0
    for(let k of scan){
-    let detected=detect(unique,k,w,h),candidate=candidates(detected,M)
+    let detected=detect(unique,k,w,h),candidate=screen(candidates(detected,M),k)
     evidence[k]=candidate
     for(let i=times[k];i<(times[k+1]??n);i++)plain[i]=candidate
-    if(++done%4===0)progress(.52*done/scan.size)
+    if(++done%4===0)progress(.12+.40*done/scan.size)
    }
    let all=[]
    for(let s of groups){
@@ -1300,6 +1531,7 @@ if(typeof module!=='undefined')module.exports=posePipeline
     }
     if(!p)for(let a of evidence[k]||[])if(a.v>.195)list.push(a)
      rays[k]=detailed&&i>=phase.start-7&&i<=phase.hit+.75*fps&&p?tipSearch(unique,k,w,h,p,S,list,{start:sample[phase.start],top:sample[phase.top],hit:sample[phase.hit]}):list
+    rays[k]=screen(rays[k],k)
     if(k%3===0)progress(.53+.46*k/times.length)
    }
    for(let r of all){
@@ -1366,15 +1598,17 @@ if(typeof module!=='undefined')module.exports=posePipeline
         if(r.pts[i-3]&&dist(r.pts[i-3],match.p)<S*.036)break
       }
     }
+    screenTrack(r,rows,w,h,S,sample,assess,fps,unique)
     let lo=r.review?r.from:r.start??r.from
     r.count=r.pts.slice(lo,r.to+1).filter(Boolean).length
+    if(r.valid&&r.count<5){r.valid=false;r.review=true}
     r.credible=r.count>=5&&!r.review
     r.pts=r.pts.map(p=>p?[p[0]/w,p[1]/h]:null)
    }
    progress(1)
    return {swings:all,poses,unique:times.length}
  }
- return {motion,detect,windows,resolve,analyze,chain,candidates,transient,screenPoints,pickPlayer,rayCandidates,repeats,linkRays,poseWindow}
+ return {prepareLuma,evidenceMap,screenTrack,shaftEnd,motion,detect,windows,resolve,analyze,chain,candidates,transient,screenPoints,pickPlayer,rayCandidates,repeats,linkRays,poseWindow}
 }
 if(typeof module!=='undefined')module.exports=golfEngine()
 </script><script>// Fit only the display path. The detector's samples, timestamps and coverage
@@ -1478,10 +1712,10 @@ function clubTrace(s,joints,w,h,fps=30){
  // If the tip vanishes entirely, project a short tail, stopping at the
  // end of the swing window, before an unobserved reversal or an implausible reach.
  const latest=observed.at(-1)
- if(latest!==undefined&&latest===keys.at(-1)&&latest<b&&observed.length>=4){
+ if(confident&&latest!==undefined&&latest===keys.at(-1)&&latest<b&&observed.length>=4){
    const flow=extrapolator(latest,1)
    if(flow&&flow.speed>.003){
-     const maxSteps=Math.max(1,Math.round((confident?.28:.14)*fps))
+     const maxSteps=Math.max(1,Math.round((flow.speed>.09?.14:.245)*fps))
      const pivot=wrist(latest),rad=pivot?dist(raw[latest],pivot):0
      for(let t=latest+1;t<=Math.min(latest+maxSteps,b);t++){
        if(phase&&(latest<s.top&&t>s.top||latest<s.hit&&t>s.hit))break
@@ -1506,7 +1740,7 @@ function clubTrace(s,joints,w,h,fps=30){
        if(dist(t,q)<.018)path[i]=blend(q,t,.23)
        continue
      }
-     const d=dist(p,r),factor=d>.12?.085:d>.055?.24:.47
+     const d=dist(p,r),factor=d>.12?.085:d>.055?.24:.50
      const diff=sub(blend(q,blend(p,r,.5),factor),raw[i])
      path[i]=add(raw[i],scale(diff,Math.min(1,.009/(len(diff)||1))))
    }
@@ -1555,7 +1789,25 @@ function clubTrace(s,joints,w,h,fps=30){
    const gap=j-i,d=dist(p,q),axis=norm(sub(q,p))
    let v=tangent[k-1],z=tangent[k]
    // Do not draw a path through unrelated motion in unconfirmed footage.
-   if(!confident&&(gap>.60*fps||d>.76&&gap<3))continue
+   const handEdit=s.edits?.[i]&&s.edits?.[j]
+   if(!handEdit){
+     const atEdge=(p,q)=>Math.max(p[0],q[0])<.12*W||Math.min(p[0],q[0])>.88*W||
+        Math.max(p[1],q[1])<.10*H||Math.min(p[1],q[1])>.90*H
+     const edge=atEdge(p,q)
+     const impact=confident&&i<=s.hit+3&&j>=s.hit-3
+     const left=keys[k-2],right=keys[k+1]
+     const support=(i-left<=2?1:0)+(right-j<=2?1:0)
+     const maxGap=confident?(edge?.52:impact?.24:.31):.125
+     if(gap>1&&(gap>maxGap*fps||gap>3&&support!==2||gap>2&&support===0))continue
+     if(!confident&&gap>1&&(d>.245||gap>=3&&d>.128&&support<2))continue
+     if(d/gap>(impact?.43:confident?.232:.174))continue
+     if(gap>2&&!edge&&!impact&&d>.078){
+        // Two neighbouring observed directions contradicting the
+        // proposed chord indicate a re-lock on an unrelated object.
+        const incoming=path[left]&&norm(sub(p,path[left])),outgoing=path[right]&&norm(sub(path[right],q))
+        if(incoming&&outgoing&&dot(incoming,axis)<-.36&&dot(outgoing,axis)<-.36)continue
+     }
+   }
    if(gap>1){
      const along=(u,t)=>{
        const align=dot(u,axis)
@@ -1581,6 +1833,7 @@ function clubTrace(s,joints,w,h,fps=30){
    // Keep the same endpoint tangents and cap deviations from the original
    // connector if a large change of phase makes a fitted circle unreliable.
    const fwd=gap>1?extrapolator(i,1):null,rev=gap>1?extrapolator(j,-1):null
+   const parallel=dot(v,z)>.63&&dot(v,axis)>.7&&dot(z,axis)>.7
    const interior=gap>1&&gap<=.70*fps&&d>.006&&(fwd||rev)
    if(interior){
      const knots=[p],der=[scale(sub(c,p),3/gap)]
@@ -1594,12 +1847,25 @@ function clubTrace(s,joints,w,h,fps=30){
          const confidence=wt*Math.exp(-Math.max(0,dt-1)*4.3/fps)/(1+(len(delta)/(lim*1.14))**2)
          sum=add(sum,scale(delta,confidence));support+=confidence
        }
-       const weight=limit(support*1.3,0,.91)
+       // If both ends agree on a nearly straight segment, weight the
+       // measured end tangents above a long free-flight extrapolation.
+       const weight=limit(support*1.3,0,.91)*(parallel?.19:1)
        const knot=add(base,scale(sum,weight/(support||1)))
        knots.push(knot);points[i+n]={p:unit(knot),estimated:true,method:'arc-bridge'}
        predicted.set(i+n,'arc-bridge')
      }
      knots.push(q)
+     // Fair the inferred knots to avoid a change of curvature caused by
+     // conflicting short forecasts on opposite sides of a longer gap.
+     for(let pass=0;pass<3&&gap>=4;pass++){
+       let old=knots.slice()
+       for(let t=1;t<gap;t++){
+         let ref=world(at(seg,i+t))
+         const filtered=blend(old[t],blend(old[t-1],old[t+1],.5),.46)
+         knots[t]=blend(filtered,ref,.1)
+       }
+     }
+     for(let n=1;n<gap;n++)points[i+n].p=unit(knots[n])
      for(let n=1;n<gap;n++)der.push(scale(sub(knots[n+1],knots[n-1]),.5))
      der.push(scale(sub(q,e),3/gap))
      for(let n=0;n<gap;n++){
@@ -14047,100 +14313,166 @@ function flightTracker(w,h,anchor,hit,fps=30){
 }
 if(typeof module==='object'&&module.exports)module.exports=flightTracker
 
-// The solid trace ends at the last detection. Manual and forecast paths are separate.
+// Build one trajectory in screen coordinates before drawing the animated
+// prefix. Uneven samples share the same tangent at the forecast boundary.
+function shotPath(ball,prediction,w,h,time){
+ const scale=Math.max(w,h)/640
+ const points=ball.points,final=points.at(-1)
+ const pixel=(p,t=p.t)=>({x:p.x*w,y:p.y*h,t})
+ const lerp=(a,b,f)=>({x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f})
+ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
+ const raw=points.map(p=>pixel(p))
+ const tail=raw.at(-1)
+ // Smooth sub-pixel centroid noise along the measured section without
+ // moving the launch, last observation, or the measured time stamps.
+ let pts=raw.map((p,i)=>{
+   if(!i||i===raw.length-1)return p
+   const a=raw[i-1],b=raw[i+1],u=(p.t-a.t)/(b.t-a.t||1)
+   const q=lerp(a,b,u),f=Math.min(.52,1.25*scale/(dist(p,q)||1))
+   return {...lerp(p,q,f),t:p.t}
+ })
+ const split=pts.length-1
+ if(ball.target){
+   const end=pixel(ball.target),pre=pts[Math.max(0,split-3)],reach=dist(tail,pre)||1
+   const u={x:Math.max(0,Math.min(w,tail.x+(tail.x-pre.x)/reach*scale*90)),y:Math.max(h*.025,tail.y+(tail.y-pre.y)/reach*scale*90)}
+   const v={x:end.x-(end.x-tail.x)*.25,y:Math.max(.02*h,Math.min(u.y,end.y-.14*h))}
+   for(let k=1;k<=56;k++){
+     const t=k/56,a=lerp(tail,u,t),b=lerp(u,v,t),z=lerp(v,end,t)
+     pts.push({...lerp(lerp(a,b,t),lerp(b,z,t),t),t:tail.t+(end.t-tail.t)*t})
+   }
+ }else if(prediction&&!ball.landing){
+   for(let q of prediction.samples.slice(1))pts.push(pixel(q,final.t+q.u*(prediction.displayEnd-final.t)))
+ }
+ // Smooth through measured points and forecast with one centripetal
+ // tangent at every joint. Limit handles to avoid hooks at the apex.
+ const knots=pts.map((p,i)=>{
+   const a=pts[i-1]||p,b=pts[i+1]||p
+   const l=Math.sqrt(dist(p,a))||1,r=Math.sqrt(dist(b,p))||1
+   let dx=(p.x-a.x)/l+(b.x-p.x)/r,dy=(p.y-a.y)/l+(b.y-p.y)/r
+   const n=Math.hypot(dx,dy)||1
+   return {x:dx/n,y:dy/n}
+ })
+ const samples=[{...pts[0],s:0}],lastIndex=pts.length-1
+ let arc=0,seam=0
+ for(let i=1;i<=lastIndex;i++){
+   const p=pts[i-1],q=pts[i],a=knots[i-1],b=knots[i],d=dist(p,q)
+   const reach=d*.325,c={x:p.x+a.x*reach,y:p.y+a.y*reach},e={x:q.x-b.x*reach,y:q.y-b.y*reach}
+   const steps=Math.min(45,Math.max(2,Math.ceil(d/(scale*2.6))))
+   for(let j=1;j<=steps;j++){
+     const f=j/steps,x=lerp(p,c,f),y=lerp(c,e,f),z=lerp(e,q,f)
+     const point=lerp(lerp(x,y,f),lerp(y,z,f),f)
+     arc+=dist(point,samples.at(-1))
+     samples.push({...point,s:arc,t:p.t+(q.t-p.t)*f})
+   }
+   if(i===split)seam=arc
+ }
+ const line=[]
+ for(let p of samples){
+   if(p.t>time){
+     let a=line.at(-1)
+     if(a&&time>a.t){
+       const f=(time-a.t)/(p.t-a.t),q=lerp(a,p,f)
+       line.push({...q,t:time,s:a.s+(p.s-a.s)*f})
+     }
+     break
+   }
+   if(line.length&&dist(line.at(-1),p)<.025*scale)line[line.length-1]=p
+   else line.push(p)
+ }
+ return {line,seam,arc,endTime:pts.at(-1).t,forecast:pts.length>raw.length}
+}
+
+// Taper the flight from a broad launch to a fine distant arc. A single
+// continuous underlay prevents a hairline gap where the colour changes.
 function paintFlight(c,ball,time,w,h,prediction=null){
  const data=ball?.points
  if(!data?.length||time<data[0].t)return
- const L=Math.max(w,h),K=L/640
- const pixel=p=>({x:w*p.x,y:h*p.y,t:p.t})
- const samples=data.map(pixel),last=samples.at(-1)
- const lerp=(a,b,f)=>({x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f})
- const path=[]
- for(let j=0;j<samples.length;j++){
-  const point=samples[j]
-  if(point.t>time){
-    const prev=samples[j-1]
-    path.push(lerp(prev,point,(time-prev.t)/(point.t-prev.t)))
-    break
-  }
-  path.push(point)
+ const K=Math.max(w,h)/640
+ const {line,seam,arc,endTime,forecast}=shotPath(ball,prediction,w,h,time)
+ if(!line.length)return
+ const last=data.at(-1),seen=line.at(-1),done=time>=endTime
+ const extending=forecast&&time>=last.t,manual=!!ball.target
+ const orange=manual?'#ff79b6':'#ff9825'
+ const cut=line.findIndex(p=>p.s>=seam-.0001)
+ const prefix=cut<0?line:line.slice(0,cut+1),suffix=cut<0?[]:line.slice(cut)
+ c.save();c.setLineDash([]);c.lineCap='round';c.lineJoin='round'
+ c.beginPath();c.rect(0,0,w,h);c.clip()
+ const radius=p=>K*(1.18+1.84*Math.pow(Math.max(0,1-p.s/(seam||arc||1)),1.45))
+ function stroke(seq,col,width){
+   if(seq.length<2)return
+   c.beginPath();c.moveTo(seq[0].x,seq[0].y)
+   for(let j=1;j<seq.length;j++)c.lineTo(seq[j].x,seq[j].y)
+   c.lineWidth=K*width;c.strokeStyle=col;c.stroke()
  }
- if(path.length<2)return
- c.save()
- c.lineJoin=c.lineCap='round'
- const curve=()=>{
-  c.beginPath();c.moveTo(path[0].x,path[0].y)
-  for(let i=1;i<path.length-1;i++){
-    const b=path[i],q=lerp(b,path[i+1],.5)
-    c.quadraticCurveTo(b.x,b.y,q.x,q.y)
-  }
-  const end=path.at(-1);c.lineTo(end.x,end.y)
+ // Use a filled tapered strip and a rounded central stroke. This avoids
+ // hundreds of overlapping translucent strokes or a seam at the peak.
+ function ribbon(col,extra){
+   if(prefix.length<2)return
+   c.beginPath()
+   for(let side of [1,-1])for(let k=0;k<prefix.length;k++){
+     const j=side===1?k:prefix.length-1-k,a=prefix[Math.max(0,j-1)],b=line[Math.min(line.length-1,j+1)],p=prefix[j]
+     let dx=b.x-a.x,dy=b.y-a.y,r=side*(radius(p)+K*extra)/(Math.hypot(dx,dy)||1)
+     const x=p.x-dy*r,y=p.y+dx*r
+     if(side===1&&!k)c.moveTo(x,y);else c.lineTo(x,y)
+   }
+   c.closePath();c.fillStyle=col;c.fill()
  }
- curve()
- c.shadowBlur=5*K;c.shadowColor='#ff3c22'
- c.strokeStyle='rgba(87,15,0,.70)';c.lineWidth=5.2*K;c.stroke()
- c.shadowBlur=0
- let grad=c.createLinearGradient(0,path[0].y,0,Math.min(...path.map(b=>b.y))-1)
- grad.addColorStop(0,'#ff9938');grad.addColorStop(.34,'#ff4926');grad.addColorStop(1,'#ff213d')
- c.strokeStyle=grad;c.lineWidth=3.8*K;c.stroke()
- c.strokeStyle='#fff4c5';c.lineWidth=1*K;c.stroke()
- let tip=path.at(-1),caption=''
- if(ball.target&&time>=last.t){
-   const end=pixel(ball.target),u=Math.max(0,Math.min(1,(time-last.t)/Math.max(1,end.t-last.t)))
-   const pre=samples[Math.max(0,samples.length-3)]
-   const dx=last.x-pre.x,dy=last.y-pre.y,reach=Math.hypot(dx,dy)||1
-   const control={x:Math.max(0,Math.min(w,last.x+dx/reach*L*.14)),y:Math.max(.025*h,last.y+dy/reach*L*.14)}
-   const v={x:end.x-(end.x-last.x)*.25,y:Math.max(.02*h,Math.min(control.y,end.y-.14*h))}
-   const a=lerp(last,control,u),b=lerp(control,v,u),z=lerp(v,end,u),q=lerp(a,b,u)
-   tip=lerp(q,lerp(b,z,u),u)
-   c.beginPath();c.moveTo(last.x,last.y);c.bezierCurveTo(a.x,a.y,q.x,q.y,tip.x,tip.y)
-   c.setLineDash([5*K,4*K]);c.strokeStyle='#5d1517';c.lineWidth=3.8*K;c.stroke()
-   c.strokeStyle='#ff826f';c.lineWidth=2.55*K;c.stroke();c.setLineDash([])
-   caption='Ilustrasi ke titik pilihan'
- }else if(!ball.landing&&prediction&&time>=last.t){
-   const {displayEnd,samples,endpoint,outside}=prediction
-   const u=displayEnd<=last.t?1:Math.min(1,(time-last.t)/(displayEnd-last.t))
-   const k=u*(samples.length-1),idx=Math.floor(k)
-   const here=pixel(samples[idx]),next=pixel(samples[Math.min(idx+1,samples.length-1)])
-   tip=lerp(here,next,k-idx)
-   c.save();c.beginPath();c.rect(0,0,w,h);c.clip()
-   c.beginPath();c.moveTo(last.x,last.y)
-   for(let i=1;i<=idx;i++)c.lineTo(samples[i].x*w,samples[i].y*h)
-   c.lineTo(tip.x,tip.y)
-   c.setLineDash([6*K,4.5*K])
-   c.strokeStyle='rgba(85,24,10,.90)';c.lineWidth=3.85*K;c.stroke()
-   c.strokeStyle='#ffbd69';c.lineWidth=2.22*K;c.stroke()
-   c.setLineDash([])
-   if(u>=1&&!outside){
-     const r=K*(prediction.weak?28:19)
-     c.beginPath();c.ellipse(tip.x,tip.y,r,r*.34,0,0,2*Math.PI)
-     c.fillStyle='#ff852454';c.fill()
-     c.strokeStyle='#5d2007';c.lineWidth=3*K;c.stroke()
-     c.strokeStyle='#ffdc9a';c.lineWidth=1.65*K;c.stroke()
+ const launch=line[0],knee=data.at(-1)
+ const grad=c.createLinearGradient(launch.x,launch.y,knee.x*w,knee.y*h)
+ grad.addColorStop(0,'#ff5420');grad.addColorStop(.27,'#ff3014');grad.addColorStop(.78,'#ff1640');grad.addColorStop(1,'#ff3920')
+ stroke(line,'rgba(255,82,21,.08)',12)
+ stroke(line,'rgba(255,69,10,.14)',7.6)
+ ribbon('rgba(119,22,9,.48)',.68)
+ stroke(line,'rgba(109,19,6,.58)',3.64)
+ ribbon(grad,0)
+ stroke(line,grad,2.36)
+ // The first part of the forecast blends directly into the red trace.
+ if(suffix.length>1){
+   const start=suffix[0],b=suffix.find(q=>q.s-seam>10*K)||suffix.at(-1)
+   let ink=c.createLinearGradient(start.x,start.y,b.x,b.y)
+   ink.addColorStop(0,'#ff3920');ink.addColorStop(1,orange)
+   stroke(suffix,ink,2.42)
+ }
+ stroke(line,'rgba(255,239,164,.68)',.51)
+ if(line.length>1){
+   c.beginPath();c.arc(launch.x,launch.y,2.94*K,0,Math.PI*2);c.fillStyle='#ff5724';c.fill()
+ }
+ const off=seen.x<0||seen.x>w||seen.y<0||seen.y>h
+ const x=Math.max(K*6,Math.min(w-K*6,seen.x)),y=Math.max(K*6,Math.min(h-6*K,seen.y))
+ let caption=''
+ if(extending&&manual)caption='Ilustrasi manual'
+ else if(extending)caption=done?(off?'Jatuh di luar bingkai':'Prediksi jatuh'):off?'Prediksi di luar layar':'Prediksi'
+ else if(done)caption=ball.landing?'Kemungkinan pantulan':'Posisi terakhir'
+ if(!off){
+   if(extending&&!manual&&done){
+     let r=K*(prediction.weak?21:15)
+     c.beginPath();c.ellipse(x,y,r,r*.31,0,0,Math.PI*2)
+     c.fillStyle='rgba(255,149,23,.28)';c.fill()
+     c.strokeStyle='rgba(95,40,7,.8)';c.lineWidth=2.8*K;c.stroke()
+     c.strokeStyle='#ffda77';c.lineWidth=1.45*K;c.stroke()
    }
-   c.beginPath();c.arc(last.x,last.y,3.4*K,0,Math.PI*2)
-   c.fillStyle='#ff5034';c.fill();c.lineWidth=1.2*K;c.strokeStyle='white';c.stroke()
-   c.restore()
-   caption=u>=1?(outside?'Jatuh di luar bingkai':'Prediksi jatuh'):'Prediksi'
-   if(tip.x<0||tip.x>w||tip.y<0||tip.y>h){
-     tip={x:Math.max(9*K,Math.min(w-9*K,tip.x)),y:Math.max(10*K,Math.min(h-10*K,tip.y)),off:true}
-     caption=u>=1?'Jatuh di luar bingkai':'Prediksi di luar layar'
-   }
- }else if(ball.landing&&time>=ball.landing.t){
-   tip=pixel(ball.landing);caption='Kemungkinan pantulan'
- }else if(time>=last.t)caption='Posisi terakhir'
- if(!tip.off){
- c.beginPath();c.arc(tip.x,tip.y,5*K,0,Math.PI*2)
- c.fillStyle='#fff';c.fill();c.strokeStyle='#c83022';c.lineWidth=2.2*K;c.stroke()
+   const r=K*(done?3.2:2.6)
+   c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle='#fff9e3';c.fill()
+   c.lineWidth=1.35*K;c.strokeStyle=extending?'#c95b00':'#dd2219';c.stroke()
  }
  if(caption){
-   const f=12*K
+   const f=Math.min(11.6*K,w/15)
    c.font='700 '+f+'px DM,sans-serif'
-   let length=c.measureText(caption).width+18*K
-   const x=Math.max(5*K,Math.min(w-length-5*K,tip.x-length/2)),y=tip.y>38*K?tip.y-35*K:tip.y+10*K
-   c.fillStyle='#361916ec';c.beginPath()
-   if(c.roundRect)c.roundRect(x,y,length,22*K,8*K);else c.rect(x,y,length,22*K)
-   c.fill();c.fillStyle='#fff';c.fillText(caption,x+9*K,y+15*K)
+   let length=c.measureText(caption).width+f*2.1
+   const pad=5*K,clear=(done&&extending?prediction?.weak?26:20:10)*K
+   const alignLeft=x>w*.5
+   let bx=alignLeft?x-length-clear:x+clear
+   bx=Math.max(pad,Math.min(w-length-pad,bx))
+   const overlap=bx<x+clear-.5&&bx+length>x-clear+.5
+   let by=y-.92*f
+   if(overlap)by=y+(y>h*.65?-3.25:1.35)*f
+   by=Math.max(pad,Math.min(h-2*f-pad,by))
+   c.beginPath()
+   if(c.roundRect)c.roundRect(bx,by,length,1.9*f,.52*f);else c.rect(bx,by,length,1.9*f)
+   c.fillStyle='rgba(10,33,31,.90)';c.fill()
+   c.beginPath();c.arc(bx+.77*f,by+.95*f,.239*f,0,Math.PI*2)
+   c.fillStyle=extending?orange:'#ff4625';c.fill()
+   c.fillStyle='#fff';c.textAlign='left';c.fillText(caption,bx+1.36*f,by+1.3*f)
  }
  c.restore()
 }
@@ -14222,7 +14554,7 @@ function discard(){
  recording=null;v.release?.();v=nativeVideo;v.removeAttribute('src');v.load()
  if(url)URL.revokeObjectURL(url)
  file=null;url='';pack=[];original=[];s=null;choosePt=''
- chooseTarget=false;$('flight').checked=true;$('autoLand').checked=true;clearVideoResult()
+ chooseTarget=false;$('flight').checked=true;$('autoLand').checked=true;$('focusBall').checked=true;clearVideoResult()
  if(finalUrl){URL.revokeObjectURL(finalUrl);finalUrl=null}
  trace=null;out.width=2;out.height=2;$('smooth').checked=true;$('shots').replaceChildren();$('source').textContent='';$('trails').checked=true;$('skeleton').checked=true;$('rate').value='.25';$('msg').hidden=true;show('intro')
 }
@@ -14260,7 +14592,8 @@ async function analyzeJob(frames,w,h,hits,id,people){
       wkr.onmessage=e=>{if(id!==job)return
         if(e.data.data)resolve(e.data.data)
         else if(e.data.err)reject(Error('Analisis tidak selesai. Coba video yang lebih singkat.'))
-        else wait(60+35*e.data.x,'Melacak kepala stik','Mencari batang stik dan memeriksa gerak ujungnya.')
+        else if(e.data.x<.12)wait(60+35*e.data.x,'Menyaring gambar','Mengurangi derau dan memperjelas tepi stik.')
+        else wait(60+35*e.data.x,'Melacak kepala stik','Memeriksa perubahan antargambar dan arah batang stik dari tangan.')
       }
       wkr.onerror=()=>reject(Error('Pemrosesan lokal tidak tersedia. Coba buka di Safari atau Chrome versi terbaru.'))
       wkr.postMessage({frames,w,h,hits,fps,people})
@@ -14300,7 +14633,7 @@ async function scan(at=0){
     if(i%4===0)wait((v.at?17:2)+(v.at?42:57)*(i+1)/n,'Membaca tubuh dan gerakan','Memeriksa gambar '+(i+1)+' dari '+n+' di perangkat Anda.')
   }
   const hits=await sound,allPeople=(await Promise.all(people)).map(p=>p||[]);assert(id);worker.stop();activePose=null
-  wait(60,'Melacak kepala stik')
+  wait(60,'Menyaring gambar','Mengurangi derau dan memperjelas tepi stik.')
   let result=await analyzeJob(frames,w,h,hits,id,allPeople);assert(id)
   joints=result.poses;cacheFrames=frames;wImg=w;hImg=h
   frames=null
@@ -14413,7 +14746,7 @@ function updatePrediction(shot,limit){
  if(limit!==undefined)b.until=limit
  const p=forecastFlight(b,Math.min(1,1080/Math.max(v.videoWidth,v.videoHeight))*v.videoWidth,Math.min(1,1080/Math.max(v.videoWidth,v.videoHeight))*v.videoHeight,fps,shot.opts)
  if(p){
-  // A short recording may end during flight. Compress only the dashed
+  // A short recording may end during flight. Compress only the forecast
   // preview to fit the available footage; preserve the model time in JSON.
   p.displayEnd=Math.max(p.sourceTime,Math.min(p.sourceTime+fps*1.6,p.displayEnd,(b.until??n-1)-1))
   p.compressed=(p.displayEnd-p.sourceTime)/fps+.04<p.remaining
@@ -14453,7 +14786,7 @@ function flightUI(){
  }else{
   note.textContent=pts.length+' posisi terlacak dari '+fmt(stamp(pts[0].t))+' hingga '+fmt(stamp(last.t))+' dtk. '
   if(b.landing)note.textContent+='Bola tampak turun lalu naik. Periksa dugaan pantulan.'
-  else if(b.target)note.textContent+='Garis putus-putus menuju titik pilihan Anda hanya ilustrasi.'
+  else if(b.target)note.textContent+='Bagian merah muda menuju titik pilihan Anda adalah ilustrasi.'
   else if(prediction){
    const dx=prediction.endpoint.x-pts[0].x
    const pos=Math.abs(dx)<.027?'hampir sejajar dengan':dx<0?'di kiri':'di kanan'
@@ -14463,13 +14796,14 @@ function flightUI(){
   else note.textContent+='Belum cukup acuan untuk memperkirakan titik jatuh.'
  }
  $('forecastHint').hidden=!prediction
- $('forecastHint').textContent=prediction?'Garis putus-putus adalah prediksi 2D dari arah dan laju bola di layar. '+(prediction.compressed?'Animasi prediksi dipercepat agar muat dalam klip.':'Titik jatuh sebenarnya belum terlihat.'):''
+ $('forecastHint').textContent=prediction?'Garis merah mengikuti bola yang terlihat. Sambungan jingga menunjukkan prediksi 2D dari arah dan laju bola di layar. '+(prediction.compressed?'Animasi prediksi dipercepat agar muat dalam klip.':'Titik jatuh sebenarnya belum terlihat.'):''
  $('ballEnd').hidden=!last
  $('ballEnd').textContent=b?.landing?'Lihat pantulan':prediction?'Lihat prediksi':'Lihat posisi terakhir'
  $('addTarget').hidden=!last||!!b.landing
  $('addTarget').textContent=chooseTarget?'Batal memilih titik':b?.target?'Ganti titik ilustrasi':'Ilustrasi manual'
  $('delTarget').hidden=!b?.target
  $('targetNote').hidden=!chooseTarget
+ $('focusRow').hidden=!hasBall()
  $('flightLegend').hidden=!hasBall()
  $('forecastLegend').hidden=!hasBall()||!prediction
 }
@@ -14526,11 +14860,25 @@ function setupTrace(){
  // loses the head at impact. Retain raw observations in points and JSON.
  let input=s
  const launch=s.ball?.points?.[0]
- if(s.ballContact&&launch&&!s.edits[s.hit]){
+ const nearLaunch=p=>p&&Math.hypot((p[0]-launch.x)*filmWidth,(p[1]-launch.y)*filmHeight)<.085*Math.max(filmWidth,filmHeight)
+ const bracketed=s.ballContact&&launch&&launch.t>s.hit&&launch.t<s.hit+1&&nearLaunch(s.pts[s.hit])&&nearLaunch(s.pts[s.hit+1])
+ if(s.ballContact&&launch&&!bracketed&&!s.edits[s.hit]){
    const pts=s.pts.slice()
    pts[s.hit]=[launch.x,launch.y];input={...s,pts}
  }
  trace=clubTrace(input,joints,filmWidth,filmHeight,fps)
+ // Keep visible club detections on either side of a fractional-frame
+ // launch. Constrain just the intervening arc with the ball position.
+ if(bracketed&&!s.edits[s.hit]&&!s.edits[s.hit+1]){
+   const at=trace.segments.findIndex(a=>a.a===s.hit&&a.b===s.hit+1)
+   if(at>=0){
+     const seg=trace.segments[at],mid=[launch.x,launch.y]
+     const mix=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k)
+     const first={a:seg.a,b:launch.t,p:seg.p,c:mix(seg.p,mid,.55),d:mid,q:mid,estimated:true,method:'launch-anchor'}
+     const second={a:launch.t,b:seg.b,p:mid,c:mid,d:mix(mid,seg.q,.56),q:seg.q,estimated:true,method:'launch-anchor'}
+     trace.segments.splice(at,1,first,second)
+   }
+ }
  if(input!==s){
    trace.points[s.hit].estimated=true;trace.points[s.hit].method='launch-anchor'
    for(let seg of trace.segments)if(seg.a===s.hit||seg.b===s.hit){seg.estimated=true;seg.method='launch-anchor'}
@@ -14696,6 +15044,14 @@ function paint(target,i,manual=true,card=false,time=i){
  const side=Math.max(w,h),size=shoulders&&feet?Math.hypot(w*(shoulders[0]-feet[0]),h*(shoulders[1]-feet[1]))/side:.44
  const K=side/610*clamp(size*2.5,card?.72:.81,1)
  c.drawImage(v,0,0,w,h)
+ c.save()
+ // Let the golfer finish first. A later shot-tracer view must not
+ // obscure the ascent and descent with the accumulated swing lines.
+ if(!card&&hasBall()&&$('focusBall').checked&&!choosePt&&!$('pick').checked){
+   const launch=s.ball.points[0].t
+   const u=clamp((time-launch-fps*.53)/(fps*.42),0,1)
+   c.globalAlpha=1-u*u*(3-2*u)
+ }
  const dot=(p,r,color,f=false)=>{
   c.beginPath();c.arc(p[0]*w,p[1]*h,r*K,0,Math.PI*2)
   if(f){c.fillStyle=color;c.fill()}else{c.strokeStyle=color;c.lineWidth=2.3*K;c.stroke()}
@@ -14730,6 +15086,7 @@ function paint(target,i,manual=true,card=false,time=i){
      c.fillStyle='#ffffff';c.fillText(txt,f*1.1,h-f)
    }
  }
+ c.restore()
  if(!card&&hasBall())paintFlight(c,s.ball,time,w,h,ballPrediction())
  if(manual){
   const m=s.marks
@@ -14770,7 +15127,7 @@ $('toggle').onclick=play
 $('scrub').oninput=e=>jump(+e.target.value)
 $('back').onclick=()=>jump(frame-1);$('nextBtn').onclick=()=>jump(frame+1)
 $('rate').onchange=()=>{if(playing)v.playbackRate=Number($('rate').value)}
-$('smooth').onchange=$('trails').onchange=$('skeleton').onchange=()=>{
+$('focusBall').onchange=$('smooth').onchange=$('trails').onchange=$('skeleton').onchange=()=>{
  const replay=replayReady
  stop();sizePlayer();stats();paint(out,frame);replayReady=replay
 }
@@ -14893,7 +15250,8 @@ function stats(){
  if(!m.counted)txt='Kepala stik belum terdeteksi. Coba rekaman yang lebih terang dan stabil. '
  else if(sm){
    txt=(drawn-inferred)+' titik teramati dan '+inferred+' titik estimasi. Biru menandai estimasi. '
-   if(trace.predicted.size)txt+='Kurva prediksi mengikuti arah, laju, dan putaran terakhir stik. '
+   if(s.quality?.rejected)txt+='Sistem menyaring '+s.quality.rejected+' posisi yang meragukan. '
+   if(trace.predicted.size)txt+='Kurva memakai arah dan laju stik di sekitar celah. '
    if(drawn<m.total)txt+='Bagian abu-abu tidak memiliki cukup acuan. '
    if(Object.values(trace.margins).some(Boolean))txt+='Kurva di luar bingkai merupakan perkiraan. '
  }else txt='Tampilan asli. Garis putus-putus menunjukkan pencarian berbantuan. '
@@ -15084,9 +15442,10 @@ $('picture').onclick=()=>{$('exportBox').close();out.toBlob(b=>saveBlob(b,'Coach
 $('pdf').onclick=()=>{$('exportBox').close();window.print()}
 $('json').onclick=()=>{
  $('exportBox').close()
- const payload={format:'Coach Golf 2.4',poseFormat:'MediaPipe landmark index, normalized [x,y,visibility] or null',body:joints.slice(s.from,s.to+1).map((p,i)=>({time:stamp(s.from+i),joints:p})),units:'seconds, normalized x/y from top left',base,fps,number:index+1,settings:settings(),observations:metrics(),coach:advice(metrics()),posture:bodyText(),marks:s.marks,phaseSource:{...Object.fromEntries(phaseKeys.map(k=>[k,!ok(s[k])?'missing':s.confirm[k]?'manual':'estimate']))},contactInterval:ok(s.hit)?[stamp(s.hit),Math.min(v.duration,stamp(s.hit+1))]:null,phases:Object.fromEntries(phaseKeys.map(k=>[k,ok(s[k])?stamp(s[k]):null])),points:s.pts.map((p,i)=>p?{time:stamp(i),x:p[0],y:p[1],manual:!!s.edits[i],assisted:!!s.help[i],guided:!!s.guided[i]&&!s.edits[i]}:null).filter(Boolean)}
+ const payload={format:'Coach Golf 2.5',poseFormat:'MediaPipe landmark index, normalized [x,y,visibility] or null',body:joints.slice(s.from,s.to+1).map((p,i)=>({time:stamp(s.from+i),joints:p})),units:'seconds, normalized x/y from top left',base,fps,number:index+1,settings:settings(),observations:metrics(),coach:advice(metrics()),posture:bodyText(),marks:s.marks,phaseSource:{...Object.fromEntries(phaseKeys.map(k=>[k,!ok(s[k])?'missing':s.confirm[k]?'manual':'estimate']))},contactInterval:ok(s.hit)?[stamp(s.hit),Math.min(v.duration,stamp(s.hit+1))]:null,phases:Object.fromEntries(phaseKeys.map(k=>[k,ok(s[k])?stamp(s[k]):null])),points:s.pts.map((p,i)=>p?{time:stamp(i),x:p[0],y:p[1],manual:!!s.edits[i],assisted:!!s.help[i],guided:!!s.guided[i]&&!s.edits[i]}:null).filter(Boolean)}
  const toVideo=p=>p?{x:p.x,y:p.y,time:stamp(p.t)}:null
- payload.ballFlight={visible:hasBall(),points:(s.ball?.points||[]).map(toVideo),possibleBounce:toVideo(s.ball?.landing),illustrationTarget:toVideo(s.ball?.target)}
+ payload.imageProcessing=s.quality||null
+ payload.ballFlight={visible:hasBall(),focusAfterSwing:$('focusBall').checked,points:(s.ball?.points||[]).map(toVideo),possibleBounce:toVideo(s.ball?.landing),illustrationTarget:toVideo(s.ball?.target)}
  const forecast=s.ball?.prediction
  payload.ballFlight.prediction=forecast?{
    visible:!!(hasBall()&&ballPrediction()),type:'2D projection',startTime:stamp(forecast.sourceTime),
